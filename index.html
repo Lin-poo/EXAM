@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TIMS 初階行銷企劃｜雙模式考試訓練系統 (100題實戰)</title>
+    <title>TIMS 初階行銷企劃｜理論與實務分科＆雙模式考試訓練系統</title>
     <style>
         :root {
             --bg-primary: #F8FAFC;
@@ -208,6 +208,93 @@
 
         .stat-pill strong {
             color: var(--text-primary);
+        }
+
+        /* Subject Scope Selector */
+        .scope-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .scope-option {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background: var(--bg-subtle);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: all 0.15s;
+            user-select: none;
+        }
+
+        .scope-option:hover {
+            border-color: var(--accent);
+        }
+
+        .scope-option.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+        }
+
+        .scope-option-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 0.96rem;
+            color: var(--text-primary);
+        }
+
+        .scope-option-header input {
+            accent-color: var(--accent);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .scope-option-desc {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            padding-left: 24px;
+        }
+
+        .count-selector-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding: 10px 14px;
+            background: var(--bg-subtle);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .count-pill {
+            padding: 5px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .count-pill:hover {
+            border-color: var(--accent);
+        }
+
+        .count-pill.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
         }
 
         /* Chapter Filter Accordion / Box */
@@ -1006,19 +1093,54 @@
         <!-- VIEW 1: HOME / MODE SELECTION -->
         <section id="view-home" class="view active">
             <div class="hero-card">
-                <h1 class="hero-title">TIMS 初階行銷企劃｜隨機 100 題考試訓練</h1>
-                <p class="hero-subtitle">每次測驗皆從題庫中隨機抽取 <strong>實務題 50 題</strong> ＋ <strong>理論題 50 題</strong>（共 100 題），並自動打亂順序。</p>
+                <h1 class="hero-title">TIMS 初階行銷企劃｜理論與實務分科訓練系統</h1>
+                <p class="hero-subtitle">可自由切換<strong>「純實務題」</strong>、<strong>「純理論題」</strong>分開刷題，或<strong>「綜合混抽（實務＋理論）」</strong>模擬考，並支援即時回饋與全真模擬雙模式。</p>
                 <div class="pool-stats">
                     <div class="stat-pill">總題庫：<strong id="stat-total-pool">0</strong> 題</div>
-                    <div class="stat-pill">實務題庫：<strong id="stat-practice-pool">0</strong> 題（每次抽 50 題）</div>
-                    <div class="stat-pill">理論題庫：<strong id="stat-theory-pool">0</strong> 題（每次抽 50 題）</div>
+                    <div class="stat-pill">🛠️ 實務題庫：<strong id="stat-practice-pool">0</strong> 題</div>
+                    <div class="stat-pill">📖 理論題庫：<strong id="stat-theory-pool">0</strong> 題</div>
                 </div>
             </div>
 
-            <!-- Chapter Filter (Optional, defaults to All Chapters) -->
+            <!-- Subject & Chapter Filter -->
             <div class="filter-card">
                 <div class="filter-header">
-                    <div class="filter-title">📚 抽題章節範圍（預設全選 CH1～CH10）</div>
+                    <div class="filter-title">🎯 第一步：選擇考科類型（理論 / 實務分開或合併）</div>
+                </div>
+                <div class="scope-grid">
+                    <label class="scope-option active" id="scope-card-practice" onclick="selectScope('practice')">
+                        <div class="scope-option-header">
+                            <input type="radio" name="quiz-scope" value="practice" checked>
+                            <span>🛠️ 只練「實務題」</span>
+                        </div>
+                        <div class="scope-option-desc">專攻行銷企劃實務應用題型</div>
+                    </label>
+                    <label class="scope-option" id="scope-card-theory" onclick="selectScope('theory')">
+                        <div class="scope-option-header">
+                            <input type="radio" name="quiz-scope" value="theory">
+                            <span>📖 只練「理論題」</span>
+                        </div>
+                        <div class="scope-option-desc">專攻行銷學理概念與名詞定義</div>
+                    </label>
+                    <label class="scope-option" id="scope-card-mixed" onclick="selectScope('mixed')">
+                        <div class="scope-option-header">
+                            <input type="radio" name="quiz-scope" value="mixed">
+                            <span>🔀 綜合混抽（實務＋理論）</span>
+                        </div>
+                        <div class="scope-option-desc">實務與理論各半隨機混合出題</div>
+                    </label>
+                </div>
+
+                <div class="count-selector-bar">
+                    <span style="font-weight:700;">📊 測驗題數：</span>
+                    <button type="button" class="count-pill active" id="cnt-50" onclick="selectQuestionCount(50)">隨機 50 題</button>
+                    <button type="button" class="count-pill" id="cnt-100" onclick="selectQuestionCount(100)">隨機 100 題</button>
+                    <button type="button" class="count-pill" id="cnt-all" onclick="selectQuestionCount('all')">所選範圍全部題目</button>
+                    <span id="scope-preview-text" style="margin-left:auto; font-size:0.86rem; color:var(--accent); font-weight:700;"></span>
+                </div>
+
+                <div class="filter-header" style="margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--border-color);">
+                    <div class="filter-title">📚 第二步：抽題章節範圍（預設全選 CH1～CH10）</div>
                     <div class="filter-actions">
                         <button class="btn-mini" onclick="selectAllChapters(true)">全選章節</button>
                         <button class="btn-mini" onclick="selectAllChapters(false)">清空</button>
@@ -1036,13 +1158,13 @@
                         <h2>⚡ 即時回饋練習模式</h2>
                         <p class="mode-desc">適合邊寫邊背、即時釐清觀念。點擊選項後立刻顯示對錯與完整解析。</p>
                         <ul class="mode-features">
-                            <li>✓ 隨機抽取 <strong>實務題 50 題 ＋ 理論題 50 題</strong></li>
+                            <li>✓ 依照上方選擇的<strong>實務 / 理論</strong>範圍隨機出題</li>
                             <li>✓ 點選答案<strong>立即顯示正確 / 錯誤</strong></li>
                             <li>✓ 即時展開詳細解析，寫完可直接按下一題</li>
                             <li>✓ 支援開啟「答對自動跳下一題」加速刷題</li>
                         </ul>
                     </div>
-                    <button class="btn-start instant" onclick="startQuiz('instant')">開始即時回饋練習（100題）</button>
+                    <button class="btn-start instant" id="btn-start-instant" onclick="startQuiz('instant')">開始即時回饋練習</button>
                 </div>
 
                 <!-- Mode 2: Full Mock Exam with Question Navigator -->
@@ -1052,13 +1174,13 @@
                         <h2>📝 全真模擬測驗模式</h2>
                         <p class="mode-desc">還原真實考場體驗。作答時不公布對錯，可透過題號面板自由跳題檢查，最後統一交卷計分。</p>
                         <ul class="mode-features">
-                            <li>✓ 隨機抽取 <strong>實務題 50 題 ＋ 理論題 50 題</strong></li>
+                            <li>✓ 依照上方選擇的<strong>實務 / 理論</strong>範圍隨機出題</li>
                             <li>✓ 作答當下<strong>不提示對錯</strong>，可隨時修改答案</li>
-                            <li>✓ 右側附 <strong>1～100 題號導航格</strong>，隨時跳題、查看未作答</li>
+                            <li>✓ 右側附 <strong>題號導航格</strong>，隨時跳題、查看未作答</li>
                             <li>✓ 全部寫完按「送出交卷」計算總分與完整錯題解析</li>
                         </ul>
                     </div>
-                    <button class="btn-start exam" onclick="startQuiz('exam')">開始全真模擬測驗（100題）</button>
+                    <button class="btn-start exam" id="btn-start-exam" onclick="startQuiz('exam')">開始全真模擬測驗</button>
                 </div>
             </div>
         </section>
@@ -1136,11 +1258,11 @@
                         <div class="breakdown-val" id="res-total-correct">0 / 100</div>
                     </div>
                     <div class="breakdown-box">
-                        <div class="breakdown-label">實務題得分（50題）</div>
+                        <div class="breakdown-label" id="res-practice-label">實務題得分</div>
                         <div class="breakdown-val" id="res-practice-correct">0 / 50</div>
                     </div>
                     <div class="breakdown-box">
-                        <div class="breakdown-label">理論題得分（50題）</div>
+                        <div class="breakdown-label" id="res-theory-label">理論題得分</div>
                         <div class="breakdown-val" id="res-theory-correct">0 / 50</div>
                     </div>
                 </div>
@@ -1194,6 +1316,8 @@
         };
 
         let currentMode = 'instant'; // 'instant' | 'exam'
+        let selectedScope = 'practice'; // 'practice' | 'theory' | 'mixed'
+        let selectedCount = 50; // 50 | 100 | 'all'
         let currentQuiz = [];
         let userAnswers = {}; // index -> 'A' | 'B' | 'C' | 'D'
         let currentIndex = 0;
@@ -1214,23 +1338,100 @@
             document.getElementById('stat-practice-pool').textContent = practiceCount;
             document.getElementById('stat-theory-pool').textContent = theoryCount;
 
+            renderChapterCheckboxes();
+            updateScopePreview();
+        }
+
+        function renderChapterCheckboxes() {
+            const previouslyChecked = new Set(
+                Array.from(document.querySelectorAll('#chapter-grid input[type="checkbox"]:checked')).map(cb => cb.value)
+            );
+            const hasExisting = document.querySelectorAll('#chapter-grid input[type="checkbox"]').length > 0;
+
             const chapters = Object.keys(chapterNames);
             const grid = document.getElementById('chapter-grid');
             grid.innerHTML = chapters.map(ch => {
-                const count = quizData.filter(q => q.chapter === ch).length;
+                const count = quizData.filter(q => {
+                    if (q.chapter !== ch) return false;
+                    if (selectedScope === 'practice') return q.topic === '實務題';
+                    if (selectedScope === 'theory') return q.topic === '理論題';
+                    return true;
+                }).length;
+                const checked = !hasExisting || previouslyChecked.has(ch) ? 'checked' : '';
                 return `
                     <label class="chapter-chip">
-                        <input type="checkbox" value="${ch}" checked>
+                        <input type="checkbox" value="${ch}" ${checked} onchange="updateScopePreview()">
                         <span>${chapterNames[ch]} (${count})</span>
                     </label>
                 `;
             }).join('');
         }
 
+        function selectScope(scope) {
+            selectedScope = scope;
+            ['practice', 'theory', 'mixed'].forEach(s => {
+                const card = document.getElementById(`scope-card-${s}`);
+                if (card) {
+                    card.classList.toggle('active', s === scope);
+                    const radio = card.querySelector('input[type="radio"]');
+                    if (radio) radio.checked = (s === scope);
+                }
+            });
+            renderChapterCheckboxes();
+            updateScopePreview();
+        }
+
+        function selectQuestionCount(cnt) {
+            selectedCount = cnt;
+            ['50', '100', 'all'].forEach(k => {
+                const btn = document.getElementById(`cnt-${k}`);
+                if (btn) btn.classList.toggle('active', String(cnt) === k);
+            });
+            updateScopePreview();
+        }
+
+        function updateScopePreview() {
+            const selectedChapters = getSelectedChapters();
+            const pool = quizData.filter(q => selectedChapters.includes(q.chapter));
+            const practicePool = pool.filter(q => q.topic === '實務題');
+            const theoryPool = pool.filter(q => q.topic === '理論題');
+
+            let labelText = '';
+            let actualCount = 0;
+
+            if (selectedScope === 'practice') {
+                actualCount = selectedCount === 'all' ? practicePool.length : Math.min(selectedCount, practicePool.length);
+                labelText = `🛠️ 純實務題（共 ${actualCount} 題）`;
+            } else if (selectedScope === 'theory') {
+                actualCount = selectedCount === 'all' ? theoryPool.length : Math.min(selectedCount, theoryPool.length);
+                labelText = `📖 純理論題（共 ${actualCount} 題）`;
+            } else {
+                if (selectedCount === 'all') {
+                    actualCount = pool.length;
+                    labelText = `🔀 綜合全部（實務 ${practicePool.length} ＋ 理論 ${theoryPool.length} ＝ ${actualCount} 題）`;
+                } else {
+                    const half = Math.floor(selectedCount / 2);
+                    const pCnt = Math.min(half, practicePool.length);
+                    const tCnt = Math.min(half, theoryPool.length);
+                    actualCount = pCnt + tCnt;
+                    labelText = `🔀 綜合混抽（實務 ${pCnt} ＋ 理論 ${tCnt} ＝ ${actualCount} 題）`;
+                }
+            }
+
+            const previewEl = document.getElementById('scope-preview-text');
+            if (previewEl) previewEl.textContent = `目前設定：${labelText}`;
+
+            const btnInstant = document.getElementById('btn-start-instant');
+            const btnExam = document.getElementById('btn-start-exam');
+            if (btnInstant) btnInstant.textContent = `開始即時回饋練習（${actualCount}題）`;
+            if (btnExam) btnExam.textContent = `開始全真模擬測驗（${actualCount}題）`;
+        }
+
         function selectAllChapters(checked) {
             document.querySelectorAll('#chapter-grid input[type="checkbox"]').forEach(cb => {
                 cb.checked = checked;
             });
+            updateScopePreview();
         }
 
         function shuffleArray(arr) {
@@ -1258,23 +1459,36 @@
             const practicePool = shuffleArray(pool.filter(q => q.topic === '實務題'));
             const theoryPool = shuffleArray(pool.filter(q => q.topic === '理論題'));
 
-            const pickedPractice = practicePool.slice(0, 50);
-            const pickedTheory = theoryPool.slice(0, 50);
+            let picked = [];
 
-            if (pickedPractice.length === 0 && pickedTheory.length === 0) {
+            if (selectedScope === 'practice') {
+                picked = selectedCount === 'all' ? practicePool : practicePool.slice(0, selectedCount);
+            } else if (selectedScope === 'theory') {
+                picked = selectedCount === 'all' ? theoryPool : theoryPool.slice(0, selectedCount);
+            } else {
+                if (selectedCount === 'all') {
+                    picked = shuffleArray([...practicePool, ...theoryPool]);
+                } else {
+                    const half = Math.floor(selectedCount / 2);
+                    const pickedPractice = practicePool.slice(0, half);
+                    const pickedTheory = theoryPool.slice(0, half);
+                    picked = shuffleArray([...pickedPractice, ...pickedTheory]);
+                }
+            }
+
+            if (picked.length === 0) {
                 showToast('所選範圍沒有題目，請重新選擇！');
                 return;
             }
 
-            if (pickedPractice.length < 50 || pickedTheory.length < 50) {
-                showToast(`所選章節題數不足50題，已抽取實務 ${pickedPractice.length} 題＋理論 ${pickedTheory.length} 題`);
-            }
-
             currentMode = mode;
-            currentQuiz = shuffleArray([...pickedPractice, ...pickedTheory]);
+            currentQuiz = picked;
             userAnswers = {};
             currentIndex = 0;
             navFilter = 'all';
+
+            const tabAll = document.getElementById('tab-all');
+            if (tabAll) tabAll.textContent = `全部 (${currentQuiz.length})`;
 
             setupQuizUI();
             switchView('view-quiz');
@@ -1533,8 +1747,10 @@
                     : `距離及格線（70分）還差一點，建議針對下方錯題解析加強複習！`;
 
             document.getElementById('res-total-correct').textContent = `${totalCorrect} / ${total}`;
-            document.getElementById('res-practice-correct').textContent = `${practiceCorrect} / ${practiceTotal}`;
-            document.getElementById('res-theory-correct').textContent = `${theoryCorrect} / ${theoryTotal}`;
+            document.getElementById('res-practice-label').textContent = `實務題得分（共 ${practiceTotal} 題）`;
+            document.getElementById('res-theory-label').textContent = `理論題得分（共 ${theoryTotal} 題）`;
+            document.getElementById('res-practice-correct').textContent = practiceTotal > 0 ? `${practiceCorrect} / ${practiceTotal}` : '本次未抽';
+            document.getElementById('res-theory-correct').textContent = theoryTotal > 0 ? `${theoryCorrect} / ${theoryTotal}` : '本次未抽';
 
             const wrongCount = total - totalCorrect;
             const retryWrongBtn = document.getElementById('btn-retry-wrong');
